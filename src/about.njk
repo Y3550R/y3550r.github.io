@@ -1,0 +1,47 @@
+---
+layout: base.njk
+title: About
+metaKey: about
+---
+<section class="page about" aria-labelledby="about-title">
+  <div class="container about__inner">
+    <header class="page-header">
+      <h1 id="about-title">About</h1>
+    </header>
+
+    {% if site.about.paragraphs | length %}
+    <div class="prose about__prose">
+      {% for paragraph in site.about.paragraphs %}
+      <p>{{ paragraph }}</p>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <section id="contact" class="about__contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      {% if site.contact.note %}
+      <p class="about__contact-note">{{ site.contact.note }}</p>
+      {% endif %}
+
+      <ul class="contact-links">
+        {% if site.contact.email %}
+        <li>
+          <a class="arrow-link" href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>
+        </li>
+        {% endif %}
+        {% if site.contact.resume and site.contact.resume.url %}
+        <li>
+          <a class="arrow-link arrow-link--external" href="{{ site.contact.resume.url }}" target="_blank" rel="noopener noreferrer">{{ site.contact.resume.label | default("Resume") }}<span class="visually-hidden"> (opens in a new tab)</span></a>
+        </li>
+        {% endif %}
+        {% for social in site.socials %}
+        {% if social.url %}
+        <li>
+          <a class="arrow-link arrow-link--external" href="{{ social.url }}" target="_blank" rel="noopener noreferrer">{{ social.label }}<span class="visually-hidden"> (opens in a new tab)</span></a>
+        </li>
+        {% endif %}
+        {% endfor %}
+      </ul>
+    </section>
+  </div>
+</section>

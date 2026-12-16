@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0E1419">
+
+  {% if title %}
+    {% set pageTitle = title ~ " — " ~ site.title %}
+  {% else %}
+    {% set pageTitle = site.title %}
+  {% endif %}
+
+  {% set metaDescription = site.description %}
+  {% if summary %}
+    {% set metaDescription = summary %}
+  {% endif %}
+  {% if metaKey and site.meta %}
+    {% set metaDescription = site.meta[metaKey] | default(site.description) %}
+  {% endif %}
+  {% if description %}
+    {% set metaDescription = description %}
+  {% endif %}
+
+  {% set canonicalUrl = site.url %}
+  {% if page.url %}
+    {% set pageUrl = page.url | url %}
+    {% set canonicalUrl = site.url ~ pageUrl %}
+  {% endif %}
+
+  <title>{{ pageTitle }}</title>
+  <meta name="description" content="{{ metaDescription }}">
+  <link rel="canonical" href="{{ canonicalUrl }}">
+
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:title" content="{{ pageTitle }}">
+  <meta property="og:description" content="{{ metaDescription }}">
+  <meta property="og:type" content="{{ ogType | default('website') }}">
+  <meta property="og:url" content="{{ canonicalUrl }}">
+  {% if ogType == "article" and date %}
+  <meta property="article:published_time" content="{{ date | isoDate }}">
+  {% endif %}
+  <meta name="twitter:card" content="summary">
+
+  <link rel="preload" href="{{ '/css/fonts/Inter-Variable.woff2' | url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/css/fonts/CormorantGaramond-Variable.woff2' | url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/css/style.css' | url }}">
+  <script src="{{ '/js/main.js' | url }}" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-brand" href="{{ '/' | url }}">{{ site.title }}</a>
+      <nav class="site-nav" aria-label="Primary">
+        <ul class="site-nav__list">
+          <li><a href="{{ '/about/' | url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a></li>
+          <li><a href="{{ '/writeups/' | url }}"{% if page.url == '/writeups/' %} aria-current="page"{% endif %}>Writeups</a></li>
+          <li><a href="{{ '/projects/' | url }}"{% if page.url == '/projects/' %} aria-current="page"{% endif %}>Projects</a></li>
+          <li><a href="{{ '/about/' | url }}#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="site-main" tabindex="-1">
+    {{ content | safe }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="site-footer__label">Contact</p>
+      <ul class="site-footer__links">
+        {% if site.contact.email %}
+        <li><a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></li>
+        {% endif %}
+        {% if site.contact.resume and site.contact.resume.url %}
+        <li>
+          <a href="{{ site.contact.resume.url }}" target="_blank" rel="noopener noreferrer">{{ site.contact.resume.label | default("Resume") }}<span class="visually-hidden"> (opens in a new tab)</span></a>
+        </li>
+        {% endif %}
+        {% for social in site.socials %}
+        {% if social.url %}
+        <li>
+          <a href="{{ social.url }}" target="_blank" rel="noopener noreferrer">{{ social.label }}<span class="visually-hidden"> (opens in a new tab)</span></a>
+        </li>
+        {% endif %}
+        {% endfor %}
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

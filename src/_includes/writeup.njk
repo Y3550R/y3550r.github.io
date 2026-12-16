@@ -1,0 +1,44 @@
+---
+layout: base.njk
+ogType: article
+---
+<article class="entry">
+  <div class="container entry__container">
+    <p class="entry__back">
+      <a class="back-link" href="{{ '/writeups/' | url }}">All writeups</a>
+    </p>
+
+    <header class="entry__header">
+      <p class="eyebrow">Writeup</p>
+      <h1 class="entry__title">{{ title }}</h1>
+      {% if summary %}
+      <p class="entry__summary">{{ summary }}</p>
+      {% endif %}
+
+      <div class="entry__meta">
+        {% if date %}
+        <time datetime="{{ date | isoDate }}">{{ date | readableDate }}</time>
+        {% endif %}
+        {% if platform %}
+        <span>{{ platform }}</span>
+        {% endif %}
+        {% if difficulty %}
+        <span>Difficulty: {{ difficulty }}</span>
+        {% endif %}
+      </div>
+
+      {% set topicTags = tags | asList %}
+      {% if topicTags | length %}
+      <ul class="tag-list" aria-label="Tags">
+        {% for tag in topicTags %}
+        <li class="tag">{{ tag }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </header>
+
+    <div class="prose">
+      {{ content | safe }}
+    </div>
+  </div>
+</article>

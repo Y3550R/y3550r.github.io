@@ -1,0 +1,56 @@
+---
+layout: base.njk
+ogType: article
+---
+<article class="entry">
+  <div class="container entry__container">
+    <p class="entry__back">
+      <a class="back-link" href="{{ '/projects/' | url }}">All projects</a>
+    </p>
+
+    <header class="entry__header">
+      <p class="eyebrow">Project</p>
+      <h1 class="entry__title">{{ title }}</h1>
+      {% if summary %}
+      <p class="entry__summary">{{ summary }}</p>
+      {% endif %}
+
+      <div class="entry__meta">
+        {% if date %}
+        <time datetime="{{ date | isoDate }}">{{ date | readableDate }}</time>
+        {% endif %}
+        {% if status %}
+        <span>{{ status }}</span>
+        {% endif %}
+      </div>
+
+      {% set stackItems = stack | asList %}
+      {% if stackItems | length %}
+      <ul class="tag-list" aria-label="Tech stack">
+        {% for item in stackItems %}
+        <li class="tag">{{ item }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+
+      {% if repo or demo %}
+      <ul class="entry__links">
+        {% if repo %}
+        <li>
+          <a class="arrow-link arrow-link--external" href="{{ repo }}" target="_blank" rel="noopener noreferrer">Repository<span class="visually-hidden"> (opens in a new tab)</span></a>
+        </li>
+        {% endif %}
+        {% if demo %}
+        <li>
+          <a class="arrow-link arrow-link--external" href="{{ demo }}" target="_blank" rel="noopener noreferrer">Demo<span class="visually-hidden"> (opens in a new tab)</span></a>
+        </li>
+        {% endif %}
+      </ul>
+      {% endif %}
+    </header>
+
+    <div class="prose">
+      {{ content | safe }}
+    </div>
+  </div>
+</article>

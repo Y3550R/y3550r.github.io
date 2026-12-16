@@ -1,0 +1,33 @@
+{
+  "title": "TODO: site title",
+  "name": "TODO: your name",
+  "tagline": "TODO: one-line tagline",
+  "description": "TODO: home/default meta description",
+  "url": "https://Y3550R.github.io",
+  "intro": "TODO: short home About intro",
+  "about": {
+    "paragraphs": [
+      "TODO: first about paragraph",
+      "TODO: optional second paragraph"
+    ]
+  },
+  "contact": {
+    "note": "TODO: optional short contact note",
+    "email": "TODO: email address",
+    "resume": {
+      "label": "Resume",
+      "url": "TODO: Google Drive resume URL"
+    }
+  },
+  "socials": [
+    {
+      "label": "TODO: GitHub",
+      "url": "TODO: profile URL"
+    }
+  ],
+  "meta": {
+    "projects": "TODO: projects page meta description",
+    "writeups": "TODO: writeups page meta description",
+    "about": "TODO: about page meta description"
+  }
+}
