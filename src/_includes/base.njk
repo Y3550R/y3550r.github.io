@@ -48,7 +48,18 @@
   <link rel="stylesheet" href="{{ '/css/style.css' | url }}">
   <script src="{{ '/js/main.js' | url }}" defer></script>
 </head>
-<body>
+<body{% if bodyClass %} class="{{ bodyClass }}"{% endif %}>
+  {% if site.silhouettes %}
+  <div class="page-silhouettes" aria-hidden="true">
+    {% if site.silhouettes.left %}
+    <span class="page-silhouette page-silhouette--left" style="--silhouette-src: url('{{ site.silhouettes.left | url }}')"></span>
+    {% endif %}
+    {% if site.silhouettes.right %}
+    <span class="page-silhouette page-silhouette--right" style="--silhouette-src: url('{{ site.silhouettes.right | url }}')"></span>
+    {% endif %}
+  </div>
+  {% endif %}
+
   <a class="skip-link" href="#main-content">Skip to content</a>
 
   <header class="site-header">
@@ -70,25 +81,31 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container site-footer__inner">
-      <p class="site-footer__label">Contact</p>
-      <ul class="site-footer__links">
-        {% if site.contact.email %}
-        <li><a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></li>
-        {% endif %}
-        {% if site.contact.resume and site.contact.resume.url %}
-        <li>
-          <a href="{{ site.contact.resume.url }}" target="_blank" rel="noopener noreferrer">{{ site.contact.resume.label | default("Resume") }}<span class="visually-hidden"> (opens in a new tab)</span></a>
-        </li>
-        {% endif %}
-        {% for social in site.socials %}
-        {% if social.url %}
-        <li>
-          <a href="{{ social.url }}" target="_blank" rel="noopener noreferrer">{{ social.label }}<span class="visually-hidden"> (opens in a new tab)</span></a>
-        </li>
-        {% endif %}
-        {% endfor %}
-      </ul>
+    <div class="container">
+      <div class="site-footer__inner">
+        <p class="site-footer__label">Contact</p>
+        <ul class="site-footer__links">
+          {% if site.contact.email %}
+          <li><a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></li>
+          {% endif %}
+          {% if site.contact.resume and site.contact.resume.url %}
+          <li>
+            <a href="{{ site.contact.resume.url }}" target="_blank" rel="noopener noreferrer">{{ site.contact.resume.label | default("Resume") }}<span class="visually-hidden"> (opens in a new tab)</span></a>
+          </li>
+          {% endif %}
+          {% for social in site.socials %}
+          {% if social.url %}
+          <li>
+            <a href="{{ social.url }}" target="_blank" rel="noopener noreferrer">{{ social.label }}<span class="visually-hidden"> (opens in a new tab)</span></a>
+          </li>
+          {% endif %}
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="site-footer__notes">
+        <p class="site-footer__copyright">&copy; 2026 {{ site.name }}</p>
+        <p class="site-footer__privacy">This site uses no cookies, analytics, or third-party trackers.</p>
+      </div>
     </div>
   </footer>
 </body>

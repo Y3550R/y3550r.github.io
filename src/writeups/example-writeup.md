@@ -7,6 +7,7 @@ tags:
   - lorem
   - ipsum
 difficulty: "Lorem ipsum"
+featured: true
 draft: true
 ---
 

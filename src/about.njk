@@ -10,10 +10,25 @@ metaKey: about
     </header>
 
     {% if site.about.paragraphs | length %}
-    <div class="prose about__prose">
-      {% for paragraph in site.about.paragraphs %}
-      <p>{{ paragraph }}</p>
-      {% endfor %}
+    <div class="about__layout">
+      <figure class="about__portrait">
+        {% if site.about.image %}
+        <img class="about__image" src="{{ site.about.image | url }}" alt="{{ site.about.imageAlt }}" decoding="async">
+        {% else %}
+        <div class="about__image-placeholder" role="img" aria-label="TODO: portrait image placeholder">
+          <span>TODO: portrait image</span>
+        </div>
+        <figcaption class="about__image-help">
+          Add a portrait to <code>src/images/</code>, then set <code>about.image</code> and <code>about.imageAlt</code> in <code>src/_data/site.json</code>.
+        </figcaption>
+        {% endif %}
+      </figure>
+
+      <div class="prose about__content">
+        {% for paragraph in site.about.paragraphs %}
+        <p>{{ paragraph }}</p>
+        {% endfor %}
+      </div>
     </div>
     {% endif %}
 

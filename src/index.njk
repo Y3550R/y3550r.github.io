@@ -1,5 +1,6 @@
 ---
 layout: base.njk
+bodyClass: home
 ---
 <section class="hero" aria-labelledby="hero-title">
   <div class="container">
@@ -23,46 +24,40 @@ layout: base.njk
 
 <div class="home-columns">
   <div class="container home-columns__grid">
-    <section class="home-column" aria-labelledby="home-about-title">
-      <h2 class="section-title" id="home-about-title">About</h2>
-      {% if site.intro %}
-      <p class="home-about__intro">{{ site.intro }}</p>
-      {% endif %}
-      <p class="section-more">
-        <a class="arrow-link" href="{{ '/about/' | url }}">More about me</a>
-      </p>
+    <section class="home-column" aria-labelledby="home-feature-title">
+      <a class="home-feature" href="{{ '/about/' | url }}">
+        <div class="home-feature__media">
+          {% if site.about.image %}
+          <img class="home-feature__image" src="{{ site.about.image | url }}" alt="{{ site.about.imageAlt }}" decoding="async">
+          {% else %}
+          <div class="home-feature__placeholder" aria-hidden="true">TODO: portrait image</div>
+          {% endif %}
+        </div>
+        <div class="home-feature__overlay">
+          <h2 class="home-feature__title" id="home-feature-title">About</h2>
+          {% if site.intro %}
+          <p class="home-feature__description">{{ site.intro }}</p>
+          {% endif %}
+        </div>
+      </a>
     </section>
 
     <section class="home-column" aria-labelledby="home-writeups-title">
-      <h2 class="section-title" id="home-writeups-title">Writeups</h2>
-      {% set latestWriteups = collections.allWriteups | default([]) | newestFirst | head(4) %}
-      {% if latestWriteups | length %}
-      <ol class="menu-list">
-        {% for item in latestWriteups %}
-        <li class="menu-row">
-          <a class="menu-row__link" href="{{ item.url | url }}">
-            <span class="menu-row__main">
-              <span class="menu-row__title">{{ item.data.title }}</span>
-              <span class="menu-row__leader" aria-hidden="true"></span>
-              <span class="menu-row__meta">
-                {% if item.data.platform %}
-                <span class="menu-row__primary">{{ item.data.platform }}</span>
-                {% endif %}
-                {% if item.data.date %}
-                <time datetime="{{ item.data.date | isoDate }}">{{ item.data.date | readableDate }}</time>
-                {% endif %}
-              </span>
-            </span>
-          </a>
-        </li>
-        {% endfor %}
-      </ol>
-      {% else %}
-      <p class="empty-state">No writeups yet.</p>
-      {% endif %}
-      <p class="section-more">
-        <a class="arrow-link" href="{{ '/writeups/' | url }}">All writeups</a>
-      </p>
+      <a class="home-feature" href="{{ '/writeups/' | url }}">
+        <div class="home-feature__media">
+          {% if site.writeups.image %}
+          <img class="home-feature__image" src="{{ site.writeups.image | url }}" alt="{{ site.writeups.imageAlt }}" decoding="async">
+          {% else %}
+          <div class="home-feature__placeholder" aria-hidden="true">TODO: writeups image</div>
+          {% endif %}
+        </div>
+        <div class="home-feature__overlay">
+          <h2 class="home-feature__title" id="home-writeups-title">Writeups</h2>
+          {% if site.writeups.description %}
+          <p class="home-feature__description">{{ site.writeups.description }}</p>
+          {% endif %}
+        </div>
+      </a>
     </section>
   </div>
 </div>
@@ -70,7 +65,7 @@ layout: base.njk
 <section class="home-featured" aria-labelledby="home-projects-title">
   <div class="container">
     <div class="section-head">
-      <h2 class="section-title" id="home-projects-title">Featured projects</h2>
+      <h2 class="section-title" id="home-projects-title">Featured Projects</h2>
       <a class="arrow-link" href="{{ '/projects/' | url }}">All projects</a>
     </div>
 
@@ -98,6 +93,41 @@ layout: base.njk
     </ol>
     {% else %}
     <p class="empty-state">No featured projects yet.</p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="home-writeups" aria-labelledby="home-featured-writeups-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title" id="home-featured-writeups-title">Featured Writeups</h2>
+      <a class="arrow-link" href="{{ '/writeups/' | url }}">All writeups</a>
+    </div>
+
+    {% set featuredWriteups = collections.allWriteups | default([]) | featured | newestFirst | head(3) %}
+    {% if featuredWriteups | length %}
+    <ol class="menu-list">
+      {% for item in featuredWriteups %}
+      <li class="menu-row">
+        <a class="menu-row__link" href="{{ item.url | url }}">
+          <span class="menu-row__main">
+            <span class="menu-row__title">{{ item.data.title }}</span>
+            <span class="menu-row__leader" aria-hidden="true"></span>
+            <span class="menu-row__meta">
+              {% if item.data.platform %}
+              <span class="menu-row__primary">{{ item.data.platform }}</span>
+              {% endif %}
+              {% if item.data.date %}
+              <time datetime="{{ item.data.date | isoDate }}">{{ item.data.date | readableDate }}</time>
+              {% endif %}
+            </span>
+          </span>
+        </a>
+      </li>
+      {% endfor %}
+    </ol>
+    {% else %}
+    <p class="empty-state">No featured writeups yet.</p>
     {% endif %}
   </div>
 </section>

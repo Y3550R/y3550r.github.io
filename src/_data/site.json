@@ -4,8 +4,14 @@
   "tagline": "TODO: one-line tagline",
   "description": "TODO: home/default meta description",
   "url": "https://Y3550R.github.io",
+  "silhouettes": {
+    "left": "/images/silhouette-left.svg",
+    "right": "/images/silhouette-right.svg"
+  },
   "intro": "TODO: short home About intro",
   "about": {
+    "image": "",
+    "imageAlt": "TODO: portrait alt text",
     "paragraphs": [
       "TODO: first about paragraph",
       "TODO: optional second paragraph"
@@ -25,6 +31,11 @@
       "url": "TODO: profile URL"
     }
   ],
+  "writeups": {
+    "image": "",
+    "imageAlt": "TODO: writeups card image alt text",
+    "description": "TODO: short writeups description"
+  },
   "meta": {
     "projects": "TODO: projects page meta description",
     "writeups": "TODO: writeups page meta description",
