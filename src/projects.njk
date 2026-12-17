@@ -11,25 +11,26 @@ metaKey: projects
 
     {% set items = collections.allProjects | default([]) | newestFirst %}
     {% if items | length %}
-    <ol class="menu-list">
+    <ol class="project-grid">
       {% for item in items %}
-      <li class="menu-row">
-        <a class="menu-row__link" href="{{ item.url | url }}">
-          <span class="menu-row__main">
-            <span class="menu-row__title">{{ item.data.title }}</span>
-            <span class="menu-row__leader" aria-hidden="true"></span>
-            <span class="menu-row__meta">
-              {% if item.data.status %}
-              <span class="menu-row__primary">{{ item.data.status }}</span>
-              {% endif %}
-              {% if item.data.date %}
-              <time datetime="{{ item.data.date | isoDate }}">{{ item.data.date | readableDate }}</time>
-              {% endif %}
-            </span>
-          </span>
-          {% if item.data.summary %}
-          <span class="menu-row__summary">{{ item.data.summary }}</span>
-          {% endif %}
+      <li class="project-grid__item">
+        <a class="project-card" href="{{ item.url | url }}">
+          <div class="project-card__media">
+            {% if item.data.thumbnail %}
+            <img class="project-card__image" src="{{ item.data.thumbnail | url }}" alt="{{ item.data.thumbnailAlt | default('') }}" decoding="async" loading="lazy">
+            {% else %}
+            <div class="project-card__placeholder" aria-hidden="true">
+              {% include "partials/project-placeholder-icon.njk" %}
+              <span class="project-card__placeholder-label">TODO: thumbnail</span>
+            </div>
+            {% endif %}
+          </div>
+          <div class="project-card__body">
+            <h2 class="project-card__title">{{ item.data.title }}</h2>
+            {% if item.data.summary %}
+            <p class="project-card__summary">{{ item.data.summary }}</p>
+            {% endif %}
+          </div>
         </a>
       </li>
       {% endfor %}

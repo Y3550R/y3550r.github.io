@@ -9,6 +9,12 @@ repo: https://example.com/lorem-repo
 demo: https://example.com/lorem-demo
 status: active
 featured: true
+# Optional: icon shown beside this project on the home page.
+icon: ""
+# Optional: thumbnail shown on the Projects page.
+thumbnail: ""
+# Optional: alt text for the thumbnail. Leave empty if the title is enough.
+thumbnailAlt: ""
 draft: true
 ---
 

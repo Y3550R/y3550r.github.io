@@ -1,25 +1,29 @@
 {
-  "title": "TODO: site title",
-  "name": "TODO: your name",
-  "tagline": "TODO: one-line tagline",
-  "description": "TODO: home/default meta description",
+  "title": "Y3550R",
+  "name": "Kyle S.",
+  "tagline": [
+    "Aka Y3550R",
+    "Computer Engineer, focused on Security"
+  ],
+  "description": "Y3550R's Personal Portfolio Website along with Written Writeups on many CTF rooms",
   "url": "https://Y3550R.github.io",
   "silhouettes": {
     "left": "/images/silhouette-left.svg",
     "right": "/images/silhouette-right.svg"
   },
-  "intro": "TODO: short home About intro",
+  "intro": "Public Information that you can learn about me",
   "about": {
     "image": "",
     "imageAlt": "TODO: portrait alt text",
+    "imageCaption": "TODO: portrait caption",
     "paragraphs": [
       "TODO: first about paragraph",
       "TODO: optional second paragraph"
     ]
   },
   "contact": {
-    "note": "TODO: optional short contact note",
-    "email": "TODO: email address",
+    "note": "Reach out to me via the email below",
+    "email": "kyle.s.engineer@gmail.com",
     "resume": {
       "label": "Resume",
       "url": "TODO: Google Drive resume URL"
@@ -27,14 +31,14 @@
   },
   "socials": [
     {
-      "label": "TODO: GitHub",
-      "url": "TODO: profile URL"
+      "label": "GitHub Profile",
+      "url": "https://github.com/Y3550R"
     }
   ],
   "writeups": {
     "image": "",
     "imageAlt": "TODO: writeups card image alt text",
-    "description": "TODO: short writeups description"
+    "description": "Experience on past CTF rooms I've learnt and shared"
   },
   "meta": {
     "projects": "TODO: projects page meta description",

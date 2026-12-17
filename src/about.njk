@@ -18,9 +18,9 @@ metaKey: about
         <div class="about__image-placeholder" role="img" aria-label="TODO: portrait image placeholder">
           <span>TODO: portrait image</span>
         </div>
-        <figcaption class="about__image-help">
-          Add a portrait to <code>src/images/</code>, then set <code>about.image</code> and <code>about.imageAlt</code> in <code>src/_data/site.json</code>.
-        </figcaption>
+        {% endif %}
+        {% if site.about.imageCaption %}
+        <figcaption class="about__image-caption">{{ site.about.imageCaption }}</figcaption>
         {% endif %}
       </figure>
 

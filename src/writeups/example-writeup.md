@@ -8,6 +8,8 @@ tags:
   - ipsum
 difficulty: "Lorem ipsum"
 featured: true
+# Optional: icon shown beside this writeup on the home page and Writeups page.
+icon: ""
 draft: true
 ---
 

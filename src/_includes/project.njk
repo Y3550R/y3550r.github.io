@@ -8,6 +8,12 @@ ogType: article
       <a class="back-link" href="{{ '/projects/' | url }}">All projects</a>
     </p>
 
+    {% if thumbnail %}
+    <figure class="entry__thumbnail">
+      <img src="{{ thumbnail | url }}" alt="{{ thumbnailAlt | default('') }}" decoding="async">
+    </figure>
+    {% endif %}
+
     <header class="entry__header">
       <p class="eyebrow">Project</p>
       <h1 class="entry__title">{{ title }}</h1>

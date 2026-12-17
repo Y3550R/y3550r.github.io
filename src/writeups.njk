@@ -14,22 +14,31 @@ metaKey: writeups
     <ol class="menu-list">
       {% for item in items %}
       <li class="menu-row">
-        <a class="menu-row__link" href="{{ item.url | url }}">
-          <span class="menu-row__main">
-            <span class="menu-row__title">{{ item.data.title }}</span>
-            <span class="menu-row__leader" aria-hidden="true"></span>
-            <span class="menu-row__meta">
-              {% if item.data.platform %}
-              <span class="menu-row__primary">{{ item.data.platform }}</span>
-              {% endif %}
-              {% if item.data.date %}
-              <time datetime="{{ item.data.date | isoDate }}">{{ item.data.date | readableDate }}</time>
-              {% endif %}
-            </span>
+        <a class="menu-row__link menu-row__link--with-icon" href="{{ item.url | url }}">
+          <span class="menu-row__icon" aria-hidden="true">
+            {% if item.data.icon %}
+            <img src="{{ item.data.icon | url }}" alt="" decoding="async">
+            {% else %}
+            {% include "partials/writeup-placeholder-icon.njk" %}
+            {% endif %}
           </span>
-          {% if item.data.summary %}
-          <span class="menu-row__summary">{{ item.data.summary }}</span>
-          {% endif %}
+          <span class="menu-row__content">
+            <span class="menu-row__main">
+              <span class="menu-row__title">{{ item.data.title }}</span>
+              <span class="menu-row__leader" aria-hidden="true"></span>
+              <span class="menu-row__meta">
+                {% if item.data.platform %}
+                <span class="menu-row__primary">{{ item.data.platform }}</span>
+                {% endif %}
+                {% if item.data.date %}
+                <time datetime="{{ item.data.date | isoDate }}">{{ item.data.date | readableDate }}</time>
+                {% endif %}
+              </span>
+            </span>
+            {% if item.data.summary %}
+            <span class="menu-row__summary">{{ item.data.summary }}</span>
+            {% endif %}
+          </span>
         </a>
       </li>
       {% endfor %}
