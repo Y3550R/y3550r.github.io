@@ -54,10 +54,10 @@ bodyClass: home
     <section class="home-column" aria-labelledby="home-feature-title">
       <a class="home-feature" href="{{ '/about/' | url }}">
         <div class="home-feature__media">
-          {% if site.about.image %}
-          <img class="home-feature__image" src="{{ site.about.image | url }}" alt="{{ site.about.imageAlt }}" decoding="async">
+          {% if site.about.homeImage %}
+          <img class="home-feature__image" src="{{ site.about.homeImage | url }}" alt="{{ site.about.homeImageAlt }}" decoding="async">
           {% else %}
-          <div class="home-feature__placeholder" aria-hidden="true">TODO: portrait image</div>
+          <div class="home-feature__placeholder" aria-hidden="true">TODO: home About image</div>
           {% endif %}
         </div>
         <div class="home-feature__overlay">

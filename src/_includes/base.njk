@@ -83,24 +83,33 @@
   <footer class="site-footer">
     <div class="container">
       <div class="site-footer__inner">
-        <p class="site-footer__label">Contact</p>
-        <ul class="site-footer__links">
-          {% if site.contact.email %}
-          <li><a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></li>
-          {% endif %}
-          {% if site.contact.resume and site.contact.resume.url %}
-          <li>
-            <a href="{{ site.contact.resume.url }}" target="_blank" rel="noopener noreferrer">{{ site.contact.resume.label | default("Resume") }}<span class="visually-hidden"> (opens in a new tab)</span></a>
-          </li>
-          {% endif %}
-          {% for social in site.socials %}
-          {% if social.url %}
-          <li>
-            <a href="{{ social.url }}" target="_blank" rel="noopener noreferrer">{{ social.label }}<span class="visually-hidden"> (opens in a new tab)</span></a>
-          </li>
-          {% endif %}
-          {% endfor %}
-        </ul>
+        <div class="site-footer__group">
+          <p class="site-footer__label">Contact</p>
+          <ul class="site-footer__links">
+            {% if site.contact.email %}
+            <li><a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></li>
+            {% endif %}
+            {% if site.contact.resume and site.contact.resume.url %}
+            <li>
+              <a href="{{ site.contact.resume.url }}" target="_blank" rel="noopener noreferrer">{{ site.contact.resume.label | default("Resume") }}<span class="visually-hidden"> (opens in a new tab)</span></a>
+            </li>
+            {% endif %}
+          </ul>
+        </div>
+        {% if site.socials | length %}
+        <div class="site-footer__group">
+          <p class="site-footer__label">Socials</p>
+          <ul class="site-footer__links">
+            {% for social in site.socials %}
+            {% if social.url %}
+            <li>
+              <a href="{{ social.url }}" target="_blank" rel="noopener noreferrer">{{ social.label }}<span class="visually-hidden"> (opens in a new tab)</span></a>
+            </li>
+            {% endif %}
+            {% endfor %}
+          </ul>
+        </div>
+        {% endif %}
       </div>
       <div class="site-footer__notes">
         <p class="site-footer__copyright">&copy; 2026 {{ site.name }}</p>

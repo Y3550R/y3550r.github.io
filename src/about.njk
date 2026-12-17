@@ -26,7 +26,7 @@ metaKey: about
 
       <div class="prose about__content">
         {% for paragraph in site.about.paragraphs %}
-        <p>{{ paragraph }}</p>
+        <p>{{ paragraph | safe }}</p>
         {% endfor %}
       </div>
     </div>
@@ -49,6 +49,13 @@ metaKey: about
           <a class="arrow-link arrow-link--external" href="{{ site.contact.resume.url }}" target="_blank" rel="noopener noreferrer">{{ site.contact.resume.label | default("Resume") }}<span class="visually-hidden"> (opens in a new tab)</span></a>
         </li>
         {% endif %}
+      </ul>
+    </section>
+
+    {% if site.socials | length %}
+    <section id="socials" class="about__socials" aria-labelledby="socials-title">
+      <h2 id="socials-title">Socials</h2>
+      <ul class="contact-links">
         {% for social in site.socials %}
         {% if social.url %}
         <li>
@@ -58,5 +65,6 @@ metaKey: about
         {% endfor %}
       </ul>
     </section>
+    {% endif %}
   </div>
 </section>

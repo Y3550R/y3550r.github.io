@@ -8,17 +8,20 @@
   "description": "Y3550R's Personal Portfolio Website along with Written Writeups on many CTF rooms",
   "url": "https://Y3550R.github.io",
   "silhouettes": {
-    "left": "/images/silhouette-left.svg",
-    "right": "/images/silhouette-right.svg"
+    "left": "/images/silhouette-left-badAiGen.svg",
+    "right": "/images/silhouette-right-badAiGen.svg"
   },
   "intro": "Public Information that you can learn about me",
   "about": {
     "image": "",
     "imageAlt": "TODO: portrait alt text",
-    "imageCaption": "TODO: portrait caption",
+    "imageCaption": "This is me, Kyle",
+    "homeImage": "/images/About-HomePage.webp",
+    "homeImageAlt": "Learn more about me",
     "paragraphs": [
-      "TODO: first about paragraph",
-      "TODO: optional second paragraph"
+      "<b>I'm Kyle, a Computer Engineer and Cybersecurity student.</b>",
+      "I believe in doing work that not only passes a first glance, but also stands up to every review. That means taking the time to understand the details, writing down what I do, and being honest about what I've learned through my experiences. I enjoy working with people who bring skills I don't have, and I'm always open to a collaboration that needs more than one kind of expertise.",
+      "<i>Thoughtful by approach, thorough by habit</i>"
     ]
   },
   "contact": {
@@ -33,6 +36,10 @@
     {
       "label": "GitHub Profile",
       "url": "https://github.com/Y3550R"
+    },
+    {
+      "label": "TryHackMe Profile",
+      "url": "https://tryhackme.com/p/Y3550R"
     }
   ],
   "writeups": {
@@ -43,6 +50,6 @@
   "meta": {
     "projects": "TODO: projects page meta description",
     "writeups": "TODO: writeups page meta description",
-    "about": "TODO: about page meta description"
+    "about": "About Y3550R (Kyle) and his contact information"
   }
 }

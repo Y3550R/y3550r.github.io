@@ -421,6 +421,12 @@ samp {
 .site-footer__inner {
   display: flex;
   flex-direction: column;
+  gap: var(--space-md);
+}
+
+.site-footer__group {
+  display: flex;
+  flex-direction: column;
   gap: var(--space-xs);
 }
 
@@ -1166,13 +1172,21 @@ samp {
   max-width: 40rem;
 }
 
-.about__contact {
+.about__content p {
+  text-align: justify;
+  text-align-last: left;
+  hyphens: auto;
+}
+
+.about__contact,
+.about__socials {
   margin-top: var(--space-2xl);
   padding-top: var(--space-lg);
   border-top: var(--hairline) solid var(--color-border);
 }
 
-.about__contact h2 {
+.about__contact h2,
+.about__socials h2 {
   margin-bottom: var(--space-sm);
 }
 
@@ -1408,7 +1422,7 @@ samp {
 
   .site-footer__inner {
     flex-direction: row;
-    align-items: baseline;
+    align-items: flex-start;
     justify-content: space-between;
     gap: var(--space-lg);
   }
