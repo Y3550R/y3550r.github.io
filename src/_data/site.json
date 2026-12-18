@@ -13,11 +13,11 @@
   },
   "intro": "Public Information that you can learn about me",
   "about": {
-    "image": "",
-    "imageAlt": "TODO: portrait alt text",
-    "imageCaption": "This is me, Kyle",
+    "image": "/images/About-SelfPortrait_LowQuality.webp",
+    "imageAlt": "A low quality, awful composition self portrait of me, will be replaced soon",
+    "imageCaption": "Self Portrait, October 2026",
     "homeImage": "/images/About-HomePage.webp",
-    "homeImageAlt": "Learn more about me",
+    "homeImageAlt": "An image of my aviators next to a cup of cappuccino",
     "paragraphs": [
       "<b>I'm Kyle, a Computer Engineer and Cybersecurity student.</b>",
       "I believe in doing work that not only passes a first glance, but also stands up to every review. That means taking the time to understand the details, writing down what I do, and being honest about what I've learned through my experiences. I enjoy working with people who bring skills I don't have, and I'm always open to a collaboration that needs more than one kind of expertise.",
@@ -43,13 +43,13 @@
     }
   ],
   "writeups": {
-    "image": "",
-    "imageAlt": "TODO: writeups card image alt text",
+    "image": "/images/Writeups-HomePage.webp",
+    "imageAlt": "An image of a terminal with results of nmap command",
     "description": "Experience on past CTF rooms I've learnt and shared"
   },
   "meta": {
-    "projects": "TODO: projects page meta description",
-    "writeups": "TODO: writeups page meta description",
+    "projects": "Projects that are created by Y3550R (Kyle) or have him involved in",
+    "writeups": "Writeups of CTF rooms and many other things, all written by Y3550R (Kyle)",
     "about": "About Y3550R (Kyle) and his contact information"
   }
 }
