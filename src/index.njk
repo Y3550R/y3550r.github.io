@@ -3,6 +3,9 @@ layout: base.njk
 bodyClass: home
 ---
 <section class="hero" aria-labelledby="hero-title">
+  {% if site.silhouettes and site.silhouettes.home %}
+  <span class="hero__silhouette" style="--silhouette-src: url('{{ site.silhouettes.home | url }}')" aria-hidden="true"></span>
+  {% endif %}
   <div class="container">
     <h1 class="hero__name" id="hero-title">{{ site.name }}</h1>
     {% if site.tagline %}

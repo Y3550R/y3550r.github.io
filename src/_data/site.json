@@ -8,8 +8,9 @@
   "description": "Y3550R's Personal Portfolio Website along with Written Writeups on many CTF rooms",
   "url": "https://Y3550R.github.io",
   "silhouettes": {
-    "left": "/images/silhouette-left-badAiGen.svg",
-    "right": "/images/silhouette-right-badAiGen.svg"
+    "left": "/images/silhouette-left.svg",
+    "right": "/images/silhouette-right.svg",
+    "home": "/images/silhouette-home.svg"
   },
   "intro": "Public Information that you can learn about me",
   "about": {
