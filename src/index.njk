@@ -112,7 +112,7 @@ bodyClass: home
             {% include "partials/project-placeholder-icon.njk" %}
             {% endif %}
           </span>
-          <span class="menu-row__content">
+          <div class="menu-row__content">
             <span class="menu-row__main">
               <span class="menu-row__title">{{ item.data.title }}</span>
               <span class="menu-row__leader" aria-hidden="true"></span>
@@ -125,7 +125,15 @@ bodyClass: home
                 {% endif %}
               </span>
             </span>
-          </span>
+            {% set projectTags = item.data.tags | asList %}
+            {% if projectTags | length %}
+            <ul class="tag-list menu-row__tags" aria-label="Tags">
+              {% for tag in projectTags %}
+              <li class="tag">{{ tag }}</li>
+              {% endfor %}
+            </ul>
+            {% endif %}
+          </div>
         </a>
       </li>
       {% endfor %}

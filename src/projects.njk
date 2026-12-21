@@ -30,6 +30,14 @@ metaKey: projects
             {% if item.data.summary %}
             <p class="project-card__summary">{{ item.data.summary }}</p>
             {% endif %}
+            {% set projectTags = item.data.tags | asList %}
+            {% if projectTags | length %}
+            <ul class="tag-list project-card__tags" aria-label="Tags">
+              {% for tag in projectTags %}
+              <li class="tag">{{ tag }}</li>
+              {% endfor %}
+            </ul>
+            {% endif %}
           </div>
         </a>
       </li>

@@ -2,7 +2,7 @@
 title: "TODO: example project title"
 summary: "TODO: one-line lorem ipsum summary"
 date: 2026-12-01
-stack:
+tags:
   - Lorem ipsum
   - Dolor sit amet
 repo: https://example.com/lorem-repo
