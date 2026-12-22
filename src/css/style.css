@@ -760,14 +760,6 @@ samp {
   opacity: 0.6;
 }
 
-.project-card__placeholder-label {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: 0.06em;
-  line-height: 1.4;
-  text-transform: uppercase;
-}
-
 .project-card__body {
   display: flex;
   flex: 1 1 auto;

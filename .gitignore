@@ -5,3 +5,4 @@ _site/
 .DS_Store
 AGENTS.md
 opencode.json
+.ztr-directory
